@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Interactive Wheel Selector</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 20px; }
+    .wheel { display: flex; flex-wrap: wrap; justify-content: center; max-width: 900px; margin: auto; }
+    .sector { width: 45%; margin: 10px; border: 2px solid #ccc; border-radius: 10px; padding: 10px; background-color: #f9f9f9; }
+    .sector h3 { margin-top: 0; }
+    .option { display: block; margin: 5px 0; }
+    button { margin-top: 20px; padding: 10px 20px; font-size: 16px; }
+  </style>
+</head>
+<body>
+
+<h2>Select Your Options</h2>
+<div class="wheel" id="wheel">
+  <!-- Sectors will be dynamically inserted here -->
+</div>
+
+<button onclick="submitSelections()">Submit</button>
+
+<script>
+  const categories = {
+    "Category 1": ["Option A", "Option B", "Option C"],
+    "Category 2": ["Option D", "Option E"],
+    "Category 3": ["Option F", "Option G", "Option H", "Option I"],
+    "Category 4": ["Option J"],
+    "Category 5": ["Option K", "Option L"],
+    "Category 6": ["Option M", "Option N", "Option O"],
+    "Category 7": ["Option P", "Option Q"],
+    "Category 8": ["Option R", "Option S", "Option T"]
+  };
+
+  const wheel = document.getElementById('wheel');
+
+  Object.entries(categories).forEach(([category, options]) => {
+    const sector = document.createElement('div');
+    sector.className = 'sector';
+    sector.innerHTML = `<h3>${category}</h3>`;
+    options.forEach(option => {
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.value = option;
+      checkbox.className = 'option';
+      checkbox.id = `${category}-${option}`;
+      const label = document.createElement('label');
+      label.htmlFor = checkbox.id;
+      label.textContent = option;
+      sector.appendChild(checkbox);
+      sector.appendChild(label);
+      sector.appendChild(document.createElement('br'));
+    });
+    wheel.appendChild(sector);
+  });
+
+  function submitSelections() {
+    const selected = [];
+    document.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => {
+      selected.push(cb.value);
+    });
+    alert("You selected: " + selected.join(", "));
+  }
+</script>
+
+</body>
+</html>
